@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "PranaVet",
+    "slug": "pranavet-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "pranavet",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.pranavet.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "PranaVet necesita acceso a la cámara para decodificar stickers de vacunación."
+      }
+    },
+    "android": {
+      "package": "com.pranavet.app"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-splash-screen",
+      "expo-status-bar",
+      "@react-native-community/datetimepicker"
+    ],
+    "experiments": {
+      "tsconfigPaths": true
+    },
+    "extra": {
+      "router": {
+        "origin": false,
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "e5193ea6-a293-4d80-99b1-c3132bd91179"
+      }
+    },
+    "owner": "leomoslab"
+  }
+}
