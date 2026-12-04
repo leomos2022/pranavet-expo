@@ -37,7 +37,8 @@ export function WeightChart({ data, color = colors.module.fisico.accent, height 
 
   const innerW = Math.max(width - PAD.left - PAD.right, 1);
   const innerH = height - PAD.top - PAD.bottom;
-  const x = (i: number) => PAD.left + (data.length === 1 ? innerW / 2 : (i / (data.length - 1)) * innerW);
+  const denom = Math.max(data.length - 1, 1);
+  const x = (i: number) => PAD.left + (i / denom) * innerW;
   const y = (p: number) => PAD.top + innerH - ((p - yMin) / (yMax - yMin)) * innerH;
 
   const linea = data.map((d, i) => `${i === 0 ? 'M' : 'L'}${x(i)},${y(d.peso_kg)}`).join(' ');

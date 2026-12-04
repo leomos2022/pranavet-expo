@@ -5,14 +5,19 @@
  */
 
 import { AppData, EMPTY_DATA } from './types';
-import { addDays, addMonths, hoyISO } from '../utils/fechas';
+import { addDays, addMonths, hoyISO, fromISODate } from '../utils/fechas';
 
 export function buildDemoData(): AppData {
   const hoy = hoyISO();
+  const hoyDate = fromISODate(hoy)!;
   const bruno = 'demo-bruno-0000-4000-8000-000000000001';
   const mishi = 'demo-mishi-0000-4000-8000-000000000002';
   let n = 0;
   const id = () => `demo-reg-${++n}`;
+
+  // Fechas de nacimiento relativas a hoy (pasado)
+  const brunoNac = addMonths(hoy, -36);  // 3 años
+  const mishiNac = addMonths(hoy, -60);  // 5 años
 
   return {
     ...EMPTY_DATA,
@@ -21,12 +26,12 @@ export function buildDemoData(): AppData {
     companeros: [
       {
         id: bruno, nombre: 'Bruno', especie: 'canino', raza: 'labrador retriever', sexo: 'macho',
-        fecha_nacimiento: addMonths(hoy, -36), estado_reproductivo: 'esterilizado',
+        fecha_nacimiento: brunoNac, estado_reproductivo: 'esterilizado',
         razon_nombre: 'Por su color café', peso_inicial_kg: 28, created_at: new Date().toISOString(),
       },
       {
         id: mishi, nombre: 'Mishi', especie: 'felino', raza: 'Persa', sexo: 'hembra',
-        fecha_nacimiento: addMonths(hoy, -60), estado_reproductivo: 'esterilizado',
+        fecha_nacimiento: mishiNac, estado_reproductivo: 'esterilizado',
         razon_nombre: '', peso_inicial_kg: 4.2, created_at: new Date().toISOString(),
       },
     ],

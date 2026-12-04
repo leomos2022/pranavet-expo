@@ -20,7 +20,7 @@ export function useResumen() {
   return useMemo(() => {
     if (!activo) return null;
     const ultimoPeso = pesos.at(-1) ?? null;
-    const etapa = calcularEtapa(activo.especie, activo.fecha_nacimiento, ultimoPeso?.peso_kg);
+    const etapa = calcularEtapa(activo.especie, activo.fecha_nacimiento, activo.peso_inicial_kg);
     const ultVac = vacunas.at(-1);
     const ultInt = desps.filter((d) => d.tipo === 'interna').at(-1);
     const ultExt = desps.filter((d) => d.tipo === 'externa').at(-1);

@@ -14,6 +14,7 @@
  */
 
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL || '';
@@ -21,12 +22,26 @@ const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || '';
 
 const isConfigured = Boolean(supabaseUrl && supabaseAnonKey);
 
+// Storage compatible con web (static export) y nativo
+const getStorage = () => {
+  if (Platform.OS === 'web') {
+    // En web static export, usar storage en memoria para evitar acceso a window/localStorage durante SSR
+    const memoryStore: Record<string, string> = {};
+    return {
+      getItem: async (key: string) => memoryStore[key] ?? null,
+      setItem: async (key: string, value: string) => { memoryStore[key] = value; },
+      removeItem: async (key: string) => { delete memoryStore[key]; },
+    };
+  }
+  return AsyncStorage;
+};
+
 let client: SupabaseClient | null = null;
 
 if (isConfigured) {
   client = createClient(supabaseUrl, supabaseAnonKey, {
     auth: {
-      storage: AsyncStorage,
+      storage: getStorage(),
       autoRefreshToken: true,
       persistSession: true,
       detectSessionInUrl: false,

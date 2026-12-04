@@ -4,6 +4,7 @@
  */
 
 import { Stack } from 'expo-router';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { AppStoreProvider } from '../src/store/AppStore';
 import { colors } from '../src/theme/colors';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -18,14 +19,18 @@ export default function RootLayout() {
   if (!fontsLoaded) return null;
 
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <AppStoreProvider>
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
-          <Stack.Screen name="index" />
-          <Stack.Screen name="onboarding" />
-          <Stack.Screen name="(app)" />
-        </Stack>
-      </AppStoreProvider>
-    </GestureHandlerRootView>
+    <SafeAreaProvider>
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <AppStoreProvider>
+          <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} edges={['top', 'bottom']}>
+            <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
+              <Stack.Screen name="index" />
+              <Stack.Screen name="onboarding" />
+              <Stack.Screen name="(app)" />
+            </Stack>
+          </SafeAreaView>
+        </AppStoreProvider>
+      </GestureHandlerRootView>
+    </SafeAreaProvider>
   );
 }

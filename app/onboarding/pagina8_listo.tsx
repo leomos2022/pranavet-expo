@@ -76,7 +76,7 @@ export default function Pagina8Listo() {
   const ultimaVac = vacunas.at(-1);
   const ultimaInt = desps.filter((x) => x.tipo === 'interna').at(-1);
   const ultimaExt = desps.filter((x) => x.tipo === 'externa').at(-1);
-  const etapa = calcularEtapa(activo.especie, activo.fecha_nacimiento, pesos.at(-1)?.peso_kg);
+  const etapa = calcularEtapa(activo.especie, activo.fecha_nacimiento, activo.peso_inicial_kg);
   const vacEspecie = SALUD.vacunacion.porEspecie[activo.especie].vacunas;
 
   return (

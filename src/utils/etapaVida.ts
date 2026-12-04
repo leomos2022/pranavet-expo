@@ -36,14 +36,14 @@ const UMBRALES_FELINO: [number, number, number] = [12, 84, 132];
 export function calcularEtapa(
   especie: Especie,
   nacimientoISO: string | null | undefined,
-  pesoKg?: number | null,
+  pesoInicialKg?: number | null,
 ): Etapa | null {
   if (!nacimientoISO) return null;
   const m = edadEnMeses(nacimientoISO);
   const [adulto, mayor, geri] =
     especie === 'felino'
       ? UMBRALES_FELINO
-      : UMBRALES_CANINO[tamanoPorPeso(pesoKg) ?? 'mediano'];
+      : UMBRALES_CANINO[tamanoPorPeso(pesoInicialKg) ?? 'mediano'];
   if (m < adulto) return especie === 'felino' ? 'Gatito' : 'Cachorro';
   if (m < mayor) return 'Adulto';
   if (m < geri) return 'Adulto mayor';

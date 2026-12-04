@@ -27,7 +27,8 @@ export default function Pagina7DatosMedicos() {
   const d = getDraft();
   const { setTutor, addCompanero, addRegistro } = useAppStore();
   const vac = SALUD.vacunacion.porEspecie[d.especie];
-  const etapa = calcularEtapa(d.especie, d.fechaNacimiento, parsePeso(d.pesoKg));
+  const peso = parsePeso(d.pesoKg);
+  const etapa = calcularEtapa(d.especie, d.fechaNacimiento, peso);
 
   const [fechaVacuna, setFechaVacuna] = useState<string | null>(d.fechaVacuna);
   const [codigos, setCodigos] = useState<string[]>(d.codigosVacuna);

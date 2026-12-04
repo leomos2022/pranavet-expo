@@ -52,8 +52,9 @@ export function addMonths(iso: string, months: number): string {
 
 /** Días entre hoy y la fecha (negativo = vencida). */
 export function diasHasta(iso: string): number {
-  const d = fromISODate(iso)!;
-  const hoy = fromISODate(hoyISO())!;
+  const d = fromISODate(iso);
+  const hoy = fromISODate(hoyISO());
+  if (!d || !hoy) return 9999;
   return Math.round((d.getTime() - hoy.getTime()) / 86400000);
 }
 

@@ -36,7 +36,7 @@ export function Fisico() {
   const esp = activo.especie;
   const ultimo = pesos.at(-1);
   const anterior = pesos.at(-2);
-  const etapa = calcularEtapa(esp, activo.fecha_nacimiento, ultimo?.peso_kg);
+  const etapa = calcularEtapa(esp, activo.fecha_nacimiento, activo.peso_inicial_kg);
   const joven = esJoven(etapa);
   const delta = ultimo && anterior ? +(ultimo.peso_kg - anterior.peso_kg).toFixed(2) : null;
   const proximo = ultimo ? proximoPesaje(ultimo.fecha, etapa) : null;

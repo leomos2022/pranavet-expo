@@ -20,7 +20,7 @@ export function CompaneroHeader({ kicker, color = colors.brandPrimary }: { kicke
 
   if (!activo) return null;
   const pesos = data.pesos.filter((p) => p.companero_id === activo.id);
-  const etapa = calcularEtapa(activo.especie, activo.fecha_nacimiento, pesos.at(-1)?.peso_kg);
+  const etapa = calcularEtapa(activo.especie, activo.fecha_nacimiento, activo.peso_inicial_kg);
 
   return (
     <>
